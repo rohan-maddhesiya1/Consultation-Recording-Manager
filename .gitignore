@@ -1,0 +1,126 @@
+# ============================
+# Node / Express (Backend)
+# ============================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.npm
+.yarn-integrity
+package-lock.json
+yarn.lock
+
+# ============================
+# Environment Variables
+# ============================
+.env
+.env.*
+.env.local
+.env.development
+.env.test
+.env.production
+.env.staging
+
+# ============================
+# React / Vite (Frontend)
+# ============================
+dist/
+dist-ssr/
+build/
+.cache/
+.parcel-cache/
+*.local
+
+# ============================
+# Uploads & Media Files
+# ============================
+uploads/
+recordings/
+temp/
+tmp/
+*.mp3
+*.mp4
+*.wav
+*.ogg
+*.webm
+*.m4a
+
+# ============================
+# Logs
+# ============================
+logs/
+*.log
+*.log.*
+
+# ============================
+# MongoDB / Database
+# ============================
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================
+# OS & System Files
+# ============================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+
+# ============================
+# Editor & IDE Config
+# ============================
+# VS Code
+.vscode/
+!.vscode/extensions.json
+
+# JetBrains / WebStorm
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Vim
+*.swp
+*.swo
+*.swn
+
+# Emacs
+\#*\#
+
+# ============================
+# Testing
+# ============================
+coverage/
+.nyc_output/
+*.lcov
+test-results/
+cypress/videos/
+cypress/screenshots/
+
+# ============================
+# Miscellaneous
+# ============================
+*.tgz
+*.zip
+.eslintcache
+.stylelintcache
+.next/
+.nuxt/
+.output/

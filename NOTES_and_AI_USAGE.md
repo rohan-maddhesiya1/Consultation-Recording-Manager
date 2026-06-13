@@ -1,0 +1,124 @@
+# 📋 Project Notes & AI Usage — Consultation Recording Manager
+
+A module of the **Humara Pandit** astrology CRM for managing client consultation recordings.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer        | Technology                          |
+|--------------|--------------------------------------|
+| Runtime      | Node.js (v18+)                       |
+| Backend      | Express.js (modular, MVC structure)  |
+| Database     | MongoDB + Mongoose ODM               |
+| Frontend     | React (Vite)                         |
+| Auth         | JWT (JSON Web Tokens) + bcryptjs     |
+| File Uploads | Multer (local disk / cloud-ready)    |
+| API Style    | RESTful JSON API                     |
+
+---
+
+## 🏗️ Architecture
+
+```
+Consultation Recording Manager/
+├── backend/
+│   ├── server.js               # Entry point
+│   ├── config/                 # DB connection, env config
+│   ├── routes/                 # Route definitions (auth, recordings, users)
+│   ├── controllers/            # Business logic handlers
+│   ├── models/                 # Mongoose schemas
+│   ├── middleware/             # Auth guard, error handler, upload
+│   └── utils/                  # Helper functions
+│
+└── frontend/
+    ├── src/
+    │   ├── pages/              # Route-level components
+    │   ├── components/         # Reusable UI components
+    │   ├── services/           # Axios API calls
+    │   ├── context/            # Auth context / global state
+    │   └── assets/             # Static files
+    └── public/
+```
+
+**Pattern:** MVC on the backend — routes delegate to controllers, controllers use models. Frontend communicates via REST API.
+
+---
+
+## ⚙️ Assumptions
+
+- Each consultation recording is linked to a **client** and an **astrologer**.
+- Recordings are uploaded as files (audio/video); only metadata is stored in MongoDB.
+- Authentication is **JWT-based** with role separation (Admin / Astrologer).
+- File storage uses the **local `uploads/` directory** for development; can be swapped for S3/Cloudinary in production.
+- The app is a **standalone module** but designed to plug into a larger CRM later.
+- All API routes are prefixed with `/api/v1/`.
+
+---
+
+## 🚀 Future Improvements
+
+- [ ] **Cloud Storage** — migrate file uploads to AWS S3 or Cloudinary
+- [ ] **WebRTC Recording** — allow in-browser recording without a separate upload step
+- [ ] **Transcription** — integrate Whisper AI or AssemblyAI for auto-transcription of recordings
+- [ ] **Search & Filter** — full-text search on notes, filter by astrologer, date range, duration
+- [ ] **Client Portal** — read-only view for clients to access their own recordings
+- [ ] **Notifications** — email/SMS alerts when a recording is uploaded or shared
+- [ ] **Audit Logs** — track who accessed or downloaded each recording
+- [ ] **Soft Delete** — archive recordings instead of permanent deletion
+- [ ] **Pagination & Sorting** — for scalable listing of large recording libraries
+- [ ] **Docker Support** — containerise backend + MongoDB for easy deployment
+
+---
+
+## 📌 Dev Notes
+
+- Copy `.env.example` to `.env` and fill in your MongoDB URI and JWT secret before starting.
+- Backend runs on **port 5000** by default; frontend dev server on **port 5173** (Vite).
+- Run backend: `npm run dev` inside `/backend`
+- Run frontend: `npm run dev` inside `/frontend`
+
+---
+
+## 🤖 AI Usage Declaration
+
+This section discloses how AI tools were used during the development of this project.
+
+**Tool:** Antigravity (powered by Google DeepMind)  
+**Interface:** Antigravity IDE (VS Code extension)  
+**Model:** Claude Sonnet (Anthropic), accessed via the Antigravity assistant
+
+### What AI Assisted With
+
+| Area                    | Description |
+|-------------------------|-------------|
+| **Project Scaffolding** | Generated the initial folder structure for the MERN stack project (backend MVC layout, frontend Vite/React setup) |
+| **Boilerplate Code**    | Produced Express server setup, Mongoose models, route/controller templates, and React component stubs |
+| **Authentication**      | Drafted JWT-based auth middleware, login/register controllers, and bcrypt password hashing logic |
+| **Configuration Files** | Created `.gitignore`, `NOTES.md`, `AI_USAGE.md`, and `.env.example` |
+| **Code Review**         | Suggested improvements to folder structure, naming conventions, and error handling patterns |
+| **Documentation**       | Wrote inline comments, README sections, and project notes |
+
+### What AI Did NOT Do
+
+- All **business logic decisions** (which features to build, how recordings are linked to clients, role definitions) were directed by the developer.
+- **Database schema design** was reviewed and approved by the developer before implementation.
+- No AI-generated code was used blindly — all outputs were reviewed, tested, and modified as needed.
+- **Credentials, API keys, and sensitive configuration** were never shared with or generated by AI.
+
+### Developer Responsibility
+
+The developer takes full responsibility for:
+- The correctness and security of all code in this repository
+- Any modifications made to AI-generated code
+- The overall architecture and product decisions
+
+AI was used as a **coding assistant and productivity tool**, not as an autonomous decision-maker.
+
+### Declaration
+
+> I confirm that AI assistance was used in this project as described above. All AI-generated code has been reviewed and integrated with human oversight.
+
+**Developer:** Rohan  
+**Project:** Consultation Recording Manager — Humara Pandit CRM  
+**Date:** June 2026
